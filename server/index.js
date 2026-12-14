@@ -1,7 +1,7 @@
 import express from 'express';
 import  path  from 'path';
 import http from 'http';
-import { WebSocketServer } from 'ws';
+import { WebSocket, WebSocketServer } from 'ws';
 
 
 const app = express();
@@ -28,7 +28,14 @@ app.use(express.static(interfaceHTML));
 wss.on('connection', (ws) => {
     console.log("Connection Established!");
     ws.on('close', (ws) => {console.log("Connection Closed!")});
-    ws.on('message', (ws) => {});
+    ws.on('message', (data) => {
+        let rawMessage = data.toString();
+        wss.clients.forEach( (self) => {
+            if (self.readyState === WebSocket.OPEN) {
+                self.send(rawMessage);
+            };
+        });
+    });
 });
 
 wss.on('close', (ws) => {console.log("Connection closed!")});
