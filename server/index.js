@@ -6,8 +6,9 @@ import { WebSocketServer } from 'ws';
 
 const app = express();
 const chatServer = http.createServer(app);
-const wss = new WebSocketServer({ chatServer });
+const wss = new WebSocketServer({ server: chatServer });
 const interfaceHTML = path.join(import.meta.dirname, '../public');
+console.log(interfaceHTML);
 
 
 function debug(req, res) {
@@ -27,8 +28,11 @@ app.use(express.static(interfaceHTML));
 wss.on('connection', (ws) => {
     console.log("Connection Established!");
     ws.on('close', (ws) => {console.log("Connection Closed!")});
+    ws.on('message', (ws) => {});
 });
 
 wss.on('close', (ws) => {console.log("Connection closed!")});
 
 chatServer.listen(3000);
+
+
