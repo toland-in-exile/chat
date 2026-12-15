@@ -165,3 +165,25 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+h3 {
+  font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+  font-size: clamp(1.35rem, 3.5vw, 2.25rem);
+  font-weight: 900;
+  font-variant: small-caps; /* Keeps B, A, C, N huge and shrinks lowercase into smaller caps */
+  letter-spacing: 0.08em;
+  text-align: center;
+  
+  /* Warm Gold Interior */
+  color: #fbbf24;
+  
+  /* Heavy Dark HUD Outline + Crisp Gold/Bronze Backing */
+  -webkit-text-stroke: 3px #090d16;
+  text-shadow:
+    0 0 2px #090d16,
+    2px 2px 0px #b45309,
+    0 0 14px rgba(251, 191, 36, 0.35);
+    
+  margin-bottom: 1rem;
+  user-select: none;
+}

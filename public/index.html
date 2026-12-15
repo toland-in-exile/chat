@@ -6,12 +6,21 @@
         <link rel="stylesheet" href="/style.css">
     </head>
     <body>
-        <h1>BA Chat Client Splash Screen</h1>
-        <ul id="messages"></ul>
-        <form id="chatForm">
-            <input id="messageInput" type="text" required>
-            <button type="submit">Send</button>
-        </form>
+        <h3>B.andit A.lliance C.ommand N.etwork</h3>
+        <div id="authView" class="hidden">
+            <form id="authForm">
+                <input id="authCodeInput" type="text" required>
+                <button type="submit">Submit authorization code</button>
+                <p id="authError"></p>
+            </form>
+        </div>
+        <div id="chatView" class="hidden">
+            <ul id="messages"></ul>
+            <form id="chatForm">
+                <input id="messageInput" type="text" required>
+                <button type="submit">Send</button>
+            </form>
+        </div>
         <script type="module" src="app.js?v=2"></script>
     </body>
 </html>
