@@ -8,7 +8,7 @@ const app = express();
 const chatServer = http.createServer(app);
 const wss = new WebSocketServer({ server: chatServer });
 const interfaceHTML = path.join(import.meta.dirname, '../public');
-console.log(interfaceHTML);
+
 
 
 function debug(req, res) {
