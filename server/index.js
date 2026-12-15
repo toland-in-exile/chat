@@ -21,9 +21,15 @@ function debug(req, res) {
     res.json(health);
 };
 
+app.use(express.static(interfaceHTML));
+
+app.use(express.json());
+
 app.get('/debug', debug);
 
-app.use(express.static(interfaceHTML));
+app.post('/api/register', (req, res) => {
+    console.log(req.body);
+});
 
 wss.on('connection', (ws) => {
     console.log("Connection Established!");
